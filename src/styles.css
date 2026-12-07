@@ -1,0 +1,91 @@
+/* Base styles – full Hanukkah design comes in M3 */
+:root {
+  --bg: #0b2a5b;
+  --bg2: #133a7a;
+  --gold: #f2c14e;
+  --text: #ffffff;
+  --muted: #b9c6e4;
+  --ok: #2fbf71;
+  --bad: #e5484d;
+  --a0: #e21b3c; /* ▲ */
+  --a1: #1368ce; /* ◆ */
+  --a2: #d89e00; /* ● */
+  --a3: #26890c; /* ■ */
+  font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  color: var(--text);
+  background: radial-gradient(circle at top, var(--bg2), var(--bg));
+}
+* { box-sizing: border-box; }
+html, body, #root { margin: 0; min-height: 100%; }
+body { min-height: 100dvh; background: radial-gradient(circle at top, var(--bg2), var(--bg)); }
+button { font: inherit; cursor: pointer; }
+button:disabled { cursor: default; }
+
+.screen { max-width: 720px; margin: 0 auto; padding: 20px 16px 80px; display: flex; flex-direction: column; gap: 14px; }
+.center { align-items: center; text-align: center; justify-content: center; min-height: 90dvh; }
+.center-text { text-align: center; }
+.stack { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 340px; }
+.muted { color: var(--muted); margin: 0; }
+.small { font-size: 0.85rem; }
+.error { color: #ffb3b5; font-weight: 600; }
+h1, h2, h3 { margin: 0; }
+.logo { font-size: 2.4rem; color: var(--gold); }
+
+.btn { border: 0; border-radius: 14px; padding: 16px 20px; font-size: 1.2rem; font-weight: 700; width: 100%; max-width: 340px; align-self: center; }
+.btn-gold { background: var(--gold); color: #1d1d1d; }
+.btn-outline { background: transparent; color: var(--text); border: 2px solid var(--gold); }
+.btn:disabled { opacity: 0.5; }
+.link { background: none; border: 0; color: var(--muted); text-decoration: underline; }
+
+.field { display: flex; flex-direction: column; gap: 6px; text-align: start; }
+.input { padding: 14px; border-radius: 12px; border: 2px solid transparent; font-size: 1.2rem; }
+.input:focus { outline: none; border-color: var(--gold); }
+.input-code { text-align: center; letter-spacing: 0.3em; font-weight: 800; font-size: 1.6rem; text-transform: uppercase; }
+
+.big-code { font-size: clamp(3rem, 16vw, 6rem); font-weight: 900; letter-spacing: 0.15em; color: var(--gold); }
+
+.chips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.chip { background: rgba(255,255,255,0.12); padding: 8px 14px; border-radius: 999px; }
+.chip-me { background: var(--gold); color: #1d1d1d; font-weight: 700; }
+
+.q-head { display: flex; justify-content: space-between; gap: 8px; }
+.pill { background: rgba(255,255,255,0.12); padding: 6px 12px; border-radius: 999px; font-size: 0.9rem; }
+.q-text { font-size: clamp(1.3rem, 5vw, 2rem); text-align: center; line-height: 1.35; }
+.q-text-sm { font-size: clamp(1.1rem, 4.2vw, 1.5rem); }
+
+.timer { position: relative; height: 34px; background: rgba(255,255,255,0.12); border-radius: 999px; overflow: hidden; }
+.timer-bar { position: absolute; inset-block: 0; inset-inline-start: 0; background: var(--gold); transition: width 0.2s linear; }
+.timer-low .timer-bar { background: var(--bad); }
+.timer-num { position: relative; display: block; text-align: center; line-height: 34px; font-weight: 800; color: #1d1d1d; mix-blend-mode: normal; }
+
+.answers { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.answers-player .answer { min-height: 22dvh; }
+.answer { position: relative; border: 0; border-radius: 14px; padding: 14px 12px; min-height: 84px; color: #fff; font-size: 1.1rem; font-weight: 700; display: flex; align-items: center; gap: 10px; text-align: start; box-shadow: 0 4px 0 rgba(0,0,0,0.25); }
+.answer:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 rgba(0,0,0,0.25); }
+.answer-0 { background: var(--a0); } .answer-1 { background: var(--a1); }
+.answer-2 { background: var(--a2); } .answer-3 { background: var(--a3); }
+.answer-shape { font-size: 1.6rem; line-height: 1; }
+.answer-dim { opacity: 0.35; }
+.answer-correct { outline: 4px solid #fff; }
+.answer-mark { margin-inline-start: auto; font-size: 1.6rem; }
+
+.waiting { text-align: center; padding: 40px 16px; font-size: 1.3rem; background: rgba(255,255,255,0.08); border-radius: 16px; }
+
+.verdict { text-align: center; padding: 18px; border-radius: 16px; font-size: 1.6rem; font-weight: 800; }
+.verdict-ok { background: var(--ok); } .verdict-bad { background: var(--bad); }
+
+.board { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; width: 100%; }
+.board li { display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.1); padding: 10px 14px; border-radius: 12px; }
+.board-me { outline: 2px solid var(--gold); }
+.board-rank { font-weight: 800; color: var(--gold); width: 1.5em; }
+.board-name { flex: 1; text-align: start; }
+.board-gain { color: var(--ok); font-weight: 700; font-size: 0.9rem; }
+.board-score { font-weight: 800; }
+
+.podium { display: flex; align-items: flex-end; justify-content: center; gap: 10px; width: 100%; margin: 10px 0; }
+.podium-col { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 30%; }
+.podium-block { width: 100%; background: var(--gold); color: #1d1d1d; font-size: 2rem; font-weight: 900; border-radius: 10px 10px 0 0; display: flex; align-items: center; justify-content: center; }
+.podium-1 .podium-block { height: 140px; } .podium-2 .podium-block { height: 100px; opacity: 0.85; } .podium-3 .podium-block { height: 70px; opacity: 0.7; }
+.podium-name { font-weight: 700; }
+
+.footer { position: fixed; bottom: 0; inset-inline: 0; text-align: center; padding: 10px; }
